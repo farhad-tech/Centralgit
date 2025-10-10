@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sign Out</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="card" role="dialog" aria-labelledby="signout-title" aria-describedby="signout-desc">
+        <div class="card__header">
+          <div class="brand">
+            <div class="brand__logo" aria-hidden="true">🔒</div>
+            <div class="brand__text">
+              <h1 id="signout-title">Sign out</h1>
+              <p id="signout-desc">You're about to end your session.</p>
+            </div>
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="summary">
+            <div class="avatar" aria-hidden="true">JD</div>
+            <div class="summary__text">
+              <p class="summary__user" aria-live="polite">Signed in as <strong id="user-name">John Doe</strong></p>
+              <p class="summary__hint">Choose an option below to continue.</p>
+            </div>
+          </div>
+
+          <form class="actions" onsubmit="return false;">
+            <button class="btn btn--primary" id="signout-btn" type="button" aria-describedby="signout-help">
+              Sign out
+            </button>
+            <button class="btn btn--ghost" id="switch-btn" type="button">
+              Switch account
+            </button>
+            <p class="help" id="signout-help">This will end your session immediately.</p>
+          </form>
+
+          <div class="feedback" aria-live="polite" id="feedback" hidden></div>
+        </div>
+
+        <div class="card__footer">
+          <a class="link" href="#" id="stay-link">Stay signed in</a>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const feedback = document.getElementById('feedback');
+      const signoutBtn = document.getElementById('signout-btn');
+      const switchBtn = document.getElementById('switch-btn');
+      const stayLink = document.getElementById('stay-link');
+      const userNameEl = document.getElementById('user-name');
+      const avatarEl = document.querySelector('.avatar');
+
+      function showFeedback(message, type = 'info') {
+        feedback.textContent = message;
+        feedback.className = `feedback feedback--${type}`;
+        feedback.hidden = false;
+      }
+
+      // Derive avatar initials from the user name
+      if (userNameEl && avatarEl) {
+        const initials = userNameEl.textContent
+          .trim()
+          .split(/\s+/)
+          .map(word => word[0])
+          .join('')
+          .slice(0, 2)
+          .toUpperCase();
+        avatarEl.textContent = initials || avatarEl.textContent;
+      }
+
+      signoutBtn.addEventListener('click', () => {
+        signoutBtn.disabled = true;
+        showFeedback('Signing you out…', 'info');
+        setTimeout(() => {
+          showFeedback('You have been signed out.', 'success');
+        }, 900);
+      });
+
+      switchBtn.addEventListener('click', () => {
+        showFeedback('Opening account switcher…', 'info');
+      });
+
+      stayLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        showFeedback('Okay, staying signed in. Your session continues.', 'success');
+      });
+    </script>
+  </body>
+</html>
